@@ -4,8 +4,7 @@ const convertTo = document.querySelector('#convert-to'); // pega o select de moe
 const convertFrom = document.querySelector('#convert-from'); // pega o select de moeda de origem
 
 // função para converter o valor digitado no input para a moeda selecionada no select
-function convertCurrency() {
-    const inputValue = document.querySelector('.input-value').value; // pega o valor digitado no input
+function convertCurrency() { // pega o valor digitado no input
     const convertValue = document.querySelector('#convert-value'); // pega o elemento onde será exibido o valor convertido
     const convertedValue = document.querySelector('#converted-value'); // pega o elemento onde será exibido o valor convertido
 

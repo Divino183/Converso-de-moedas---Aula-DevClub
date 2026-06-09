@@ -12,8 +12,12 @@
     <main>
         <label>
             Converter de
-            <select id="currencyFrom">
-                <option>R$ Real Brasileiro</option>
+            <select id="convert-From">
+                <option value="real">R$ Real Brasileiro</option>
+                <option value="dolar">US$ Dólar americano</option>
+                <option value="euro">€ Euro</option>
+                <option value="libra">£ Libra</option>
+                <option value="bitcoin">₿ Bitcoin</option>
             </select>
         </label>
 
@@ -22,6 +26,9 @@
             <select id="convert-to">
                 <option value="dolar">US$ Dólar americano</option>
                 <option value="euro">€ Euro</option>
+                <option value="libra">£ Libra</option>
+                <option value="bitcoin">₿ Bitcoin</option>
+                <option value="real">R$ Real Brasileiro</option>
             </select>
         </label>
 
@@ -34,8 +41,8 @@
 
         <section>
             <div class="currency">
-                <img src="./assets/brasil.png" alt="real-a-converter">
-                <p class="currency-name">Real</p>
+                <img src="./assets/real.png" alt="real-a-converter" class="first-image">
+                <p class="currency-name" id="first-name">Real</p>
                 <P class="currency-value" id="convert-value">0,00</P>
             </div>
 

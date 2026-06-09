@@ -1,7 +1,7 @@
 // variáveis para pegar os elementos do DOM
 const convertButton = document.querySelector('.convert-button'); // pega o botão de converter
 const convertTo = document.querySelector('#convert-to'); // pega o select de moeda para converter
-const convertFrom = document.querySelector('#convert-From'); // pega o select de moeda de origem
+const convertFrom = document.querySelector('#convert-from'); // pega o select de moeda de origem
 
 // função para converter o valor digitado no input para a moeda selecionada no select
 function convertCurrency() {
@@ -9,45 +9,52 @@ function convertCurrency() {
     const convertValue = document.querySelector('#convert-value'); // pega o elemento onde será exibido o valor convertido
     const convertedValue = document.querySelector('#converted-value'); // pega o elemento onde será exibido o valor convertido
 
-    const realToday = 1; // valor do real hoje, pode ser atualizado manualmente ou buscado de uma API
-    const dolarToday = 5.19; // valor do dólar hoje, pode ser atualizado manualmente ou buscado de uma API
-    const euroToday = 5.50; // valor do euro hoje, pode ser atualizado manualmente ou buscado de uma API
-    const libraToday = 6.94; // valor da libra hoje, pode ser atualizado manualmente ou buscado de uma API
-    const bitcoinToday = 331845.30; // valor do bitcoin hoje, pode ser atualizado manualmente ou buscado de uma API
+    const rates = {  // Taxas de câmbio em relação ao Real Brasileiro
+        dolar: 5.25,
+        euro: 5.90,
+        libra: 6.80,
+        bitcoin: 250000,
+        real: 1
+    }
+
+    const inputValue = Number(document.querySelector('.input-value').value);  // Valor digitado pelo usuário
+
+    const valueInReal = inputValue * rates[convertFrom.value]; // Converte o valor de entrada para Real Brasileiro usando a taxa de câmbio do "convertFrom"
+    const valueConversion = valueInReal / rates[convertTo.value]; // Converte o valor em Real Brasileiro para a moeda de destino usando a taxa de câmbio do "convertTo"
 
     if (convertTo.value == 'dolar') {  // verifica se a moeda selecionada para converter é o dólar
         convertedValue.innerHTML = new Intl.NumberFormat('en-US', {
             style: 'currency',
             currency: 'USD'
-        }).format(valueConversion = inputValue / dolarToday); // formata o valor convertido para o formato de moeda americana
+        }).format(valueConversion); // formata o valor convertido para o formato de moeda americana
     }
 
     if (convertTo.value == 'euro') {  // verifica se a moeda selecionada é o euro
         convertedValue.innerHTML = new Intl.NumberFormat('de-DE', {
             style: 'currency',
             currency: 'EUR'
-        }).format(valueConversion = inputValue / euroToday); // formata o valor convertido para o formato de moeda europeia
+        }).format(valueConversion); // formata o valor convertido para o formato de moeda europeia
     }
 
     if (convertTo.value == 'libra') {  // verifica se a moeda selecionada é a libra
         convertedValue.innerHTML = new Intl.NumberFormat('en-GB', {
             style: 'currency',
             currency: 'GBP'
-        }).format(valueConversion = inputValue / libraToday); // formata o valor convertido para o formato de moeda britânica
+        }).format(valueConversion); // formata o valor convertido para o formato de moeda britânica
     }
 
     if (convertTo.value == 'bitcoin') {  // verifica se a moeda selecionada é o bitcoin
         convertedValue.innerHTML = new Intl.NumberFormat('en-US', {
             style: 'currency',
             currency: 'BTC'
-        }).format(valueConversion = inputValue / bitcoinToday); // formata o valor convertido para o formato de moeda de bitcoin
+        }).format(valueConversion); // formata o valor convertido para o formato de moeda de bitcoin
     }
 
     if (convertTo.value == 'real') {  // verifica se a moeda selecionada é o real
         convertedValue.innerHTML = new Intl.NumberFormat('pt-BR', {
             style: 'currency',
             currency: 'BRL'
-        }).format(valueConversion = inputValue / realToday); // formata o valor convertido para o formato de moeda brasileira
+        }).format(valueConversion); // formata o valor convertido para o formato de moeda brasileira
     }
 
     
